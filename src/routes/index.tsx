@@ -178,7 +178,7 @@ function LegacyHomePage() {
         <h2 id="property-shortcuts-title">Explore properties by <em>what matters to you.</em></h2>
         <p>Choose a property goal or neighbourhood to see the right information and speak with our local team.</p>
         <div className="property-shortcut-grid">
-          <a href="/residential-properties"><strong>Rent Properties</strong><span>Explore residential options and discuss rental requirements.</span><ArrowRight /></a>
+          <a href="/rent-properties"><strong>Rent Properties</strong><span>Explore available homes and discuss rental requirements.</span><ArrowRight /></a>
           <a href="/buy-property"><strong>Buy Properties</strong><span>Get personal guidance for your property search.</span><ArrowRight /></a>
           <a href="/sell-property"><strong>Sale Properties</strong><span>Talk with us about selling and coordinating enquiries.</span><ArrowRight /></a>
           <a href="/locations#goregaon"><strong>Goregaon Properties</strong><span>Explore property possibilities in Goregaon.</span><ArrowRight /></a>

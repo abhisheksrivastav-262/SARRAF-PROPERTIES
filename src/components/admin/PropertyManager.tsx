@@ -142,6 +142,10 @@ const propertySelect =
 const imageMimeTypes = ["image/jpeg", "image/png", "image/webp", "image/avif"];
 const videoMimeTypes = ["video/mp4", "video/webm"];
 
+function slugifyPropertyTitle(value: string) {
+  return value.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
 export function PropertyManager() {
   const supabase = getSupabase();
   const [properties, setProperties] = useState<PropertyRow[]>([]);
@@ -420,11 +424,7 @@ export function PropertyManager() {
     setBusy(true);
     setError("");
     setNotice("");
-    const slug = form.slug
-      .trim()
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "");
+    const slug = slugifyPropertyTitle(form.slug || form.title);
     if (!form.title.trim() || !slug || !form.location.trim()) {
       setError("Title, URL slug, and location are required.");
       setBusy(false);
@@ -728,7 +728,25 @@ export function PropertyManager() {
             </button>
           </div>
           <div className="property-admin-form-grid">
-            {input("Property title *", "title", "text", true)}
+            <label className="property-admin-field">
+              Property title *
+              <input
+                type="text"
+                required
+                value={form.title}
+                onChange={(event) => {
+                  const title = event.target.value;
+                  setForm((current) => ({
+                    ...current,
+                    title,
+                    slug:
+                      !current.slug || current.slug === slugifyPropertyTitle(current.title)
+                        ? slugifyPropertyTitle(title)
+                        : current.slug,
+                  }));
+                }}
+              />
+            </label>
             {input("URL slug *", "slug", "text", true)}
             <label className="property-admin-field">
               Property type
@@ -792,7 +810,6 @@ export function PropertyManager() {
                 </small>
               )}
             </label>
-            {input("Currency", "currency")}
             {form.property_type === "commercial" && (
               <label className="property-admin-field">
                 Type of commercial property

@@ -17,6 +17,7 @@ import { Route as CommercialPropertiesRouteImport } from './routes/commercial-pr
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as LocationsRouteImport } from './routes/locations'
+import { Route as RentPropertiesRouteImport } from './routes/rent-properties'
 import { Route as ResidentialPropertiesRouteImport } from './routes/residential-properties'
 import { Route as SellPropertyRouteImport } from './routes/sell-property'
 import { Route as ServicesRouteImport } from './routes/services'
@@ -65,6 +66,11 @@ const LocationsRoute = LocationsRouteImport.update({
   path: '/locations',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RentPropertiesRoute = RentPropertiesRouteImport.update({
+  id: '/rent-properties',
+  path: '/rent-properties',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResidentialPropertiesRoute = ResidentialPropertiesRouteImport.update({
   id: '/residential-properties',
   path: '/residential-properties',
@@ -110,6 +116,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/gallery': typeof GalleryRoute
   '/locations': typeof LocationsRoute
+  '/rent-properties': typeof RentPropertiesRoute
   '/residential-properties': typeof ResidentialPropertiesRoute
   '/sell-property': typeof SellPropertyRoute
   '/services': typeof ServicesRoute
@@ -127,6 +134,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/gallery': typeof GalleryRoute
   '/locations': typeof LocationsRoute
+  '/rent-properties': typeof RentPropertiesRoute
   '/residential-properties': typeof ResidentialPropertiesRoute
   '/sell-property': typeof SellPropertyRoute
   '/services': typeof ServicesRoute
@@ -145,6 +153,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/gallery': typeof GalleryRoute
   '/locations': typeof LocationsRoute
+  '/rent-properties': typeof RentPropertiesRoute
   '/residential-properties': typeof ResidentialPropertiesRoute
   '/sell-property': typeof SellPropertyRoute
   '/services': typeof ServicesRoute
@@ -164,6 +173,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/gallery'
     | '/locations'
+    | '/rent-properties'
     | '/residential-properties'
     | '/sell-property'
     | '/services'
@@ -181,6 +191,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/gallery'
     | '/locations'
+    | '/rent-properties'
     | '/residential-properties'
     | '/sell-property'
     | '/services'
@@ -198,6 +209,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/gallery'
     | '/locations'
+    | '/rent-properties'
     | '/residential-properties'
     | '/sell-property'
     | '/services'
@@ -216,6 +228,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   GalleryRoute: typeof GalleryRoute
   LocationsRoute: typeof LocationsRoute
+  RentPropertiesRoute: typeof RentPropertiesRoute
   ResidentialPropertiesRoute: typeof ResidentialPropertiesRoute
   SellPropertyRoute: typeof SellPropertyRoute
   ServicesRoute: typeof ServicesRoute
@@ -279,6 +292,13 @@ declare module '@tanstack/react-router' {
       path: '/locations'
       fullPath: '/locations'
       preLoaderRoute: typeof LocationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rent-properties': {
+      id: '/rent-properties'
+      path: '/rent-properties'
+      fullPath: '/rent-properties'
+      preLoaderRoute: typeof RentPropertiesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/residential-properties': {
@@ -354,6 +374,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   GalleryRoute: GalleryRoute,
   LocationsRoute: LocationsRoute,
+  RentPropertiesRoute: RentPropertiesRoute,
   ResidentialPropertiesRoute: ResidentialPropertiesRoute,
   SellPropertyRoute: SellPropertyRoute,
   ServicesRoute: ServicesRoute,

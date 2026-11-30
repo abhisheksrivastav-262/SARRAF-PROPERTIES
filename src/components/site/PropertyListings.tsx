@@ -39,9 +39,11 @@ type PropertyCardData = {
 export function PropertyListings({
   propertyType,
   featuredOnly = false,
+  purpose,
 }: {
   propertyType?: "residential" | "commercial";
   featuredOnly?: boolean;
+  purpose?: "rent" | "sale";
 }) {
   const [items, setItems] = useState<PropertyCardData[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -102,7 +104,20 @@ export function PropertyListings({
             ),
           })),
         );
-        setItems(hydrated);
+        setItems(
+          purpose
+            ? hydrated.filter((item) => {
+                const features = parsePropertyAmenities(item.amenities);
+                const itemPurpose = features.listingPurpose ||
+                  (/\b(rent|rental|lease|leasing)\b/i.test(`${item.title} ${item.slug}`)
+                    ? "rent"
+                    : /\b(sale|sell|selling)\b/i.test(`${item.title} ${item.slug}`)
+                      ? "sale"
+                      : "");
+                return itemPurpose === purpose;
+              })
+            : hydrated,
+        );
         setLoaded(true);
       }),
     ).catch(() => {
@@ -111,10 +126,16 @@ export function PropertyListings({
     return () => {
       active = false;
     };
-  }, [propertyType, featuredOnly]);
+  }, [propertyType, featuredOnly, purpose]);
 
   if (!items.length)
-    return loaded ? null : (
+    return loaded ? (purpose ? (
+      <section className="property-listing-empty" aria-live="polite">
+        <div className="eyebrow dark-eyebrow"><span /> {purpose === "rent" ? "RENTAL PROPERTIES" : "PROPERTIES FOR SALE"}</div>
+        <h2>No {purpose === "rent" ? "rental" : "sale"} listings are available yet.</h2>
+        <p>Please check back soon or contact our team to discuss your requirements.</p>
+      </section>
+    ) : null) : (
       <div className="property-listing-loading" aria-label="Loading properties" />
     );
   return (

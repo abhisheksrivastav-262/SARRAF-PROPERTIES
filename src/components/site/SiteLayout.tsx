@@ -12,7 +12,7 @@ export const siteNavigation = [
   ["Residential", "/residential-properties"],
   ["Commercial", "/commercial-properties"],
   ["Buy Property", "/buy-property"],
-  ["Sell Property", "/sell-property"],
+  ["Rent Property", "/rent-properties"],
   ["Services", "/services"],
   ["Locations", "/locations"],
   ["Gallery", "/gallery"],
