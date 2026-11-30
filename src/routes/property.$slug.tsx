@@ -158,8 +158,9 @@ function PropertyDetailsPage() {
         </Link>
         <div className="property-detail-layout">
           <section className="property-detail-gallery" aria-label="Property photos">
-            {images.length ? (
-              images.map((image, index) => (
+            {images.length || videos.length ? (
+              <>
+              {images.map((image, index) => (
                 <img
                   className={index === 0 ? "property-detail-cover" : ""}
                   key={`${image.public_url}-${index}`}
@@ -167,13 +168,29 @@ function PropertyDetailsPage() {
                   alt={image.alt_text || property.title}
                   loading={index === 0 ? "eager" : "lazy"}
                 />
-              ))
+              ))}
+              {videos.map((video, index) => (
+                <video
+                  className={!images.length && index === 0 ? "property-detail-cover" : ""}
+                  key={`${video.file_path}-${index}`}
+                  src={video.public_url}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  title={video.title || property.title}
+                />
+              ))}
+              </>
             ) : (
-              <div className="property-image-placeholder">SARRAF PROPERTIES</div>
+              <div className="property-image-placeholder">Property photos or video coming soon</div>
             )}
           </section>
           <article className="property-detail-copy">
-            <span className="property-type-label">{property.property_type} property</span>
+            <span className="property-type-label">
+              {property.property_type === "commercial" && features.commercialCategory
+                ? `${features.commercialCategory} · commercial property`
+                : `${property.property_type} property`}
+            </span>
             <h1>{property.title}</h1>
             <p className="property-location">
               <MapPin size={16} />
@@ -185,13 +202,18 @@ function PropertyDetailsPage() {
                 ? formatPropertyPrice(property.price, property.currency)
                 : "Price on enquiry"}
             </div>
+            {features.rentalDeposit !== null && (
+              <p className="property-rental-deposit">
+                Security deposit · {formatPropertyPrice(features.rentalDeposit, property.currency)}
+              </p>
+            )}
             {property.price !== null && (
               <p className="property-price-in-words">
                 {formatPropertyPriceInWords(property.price, property.currency)}
               </p>
             )}
             <div className="property-specs property-detail-specs">
-              {property.bedrooms !== null && (
+              {property.property_type === "residential" && property.bedrooms !== null && (
                 <span>
                   <BedDouble size={17} />
                   {propertyConfiguration(property.property_type, property.bedrooms)}
@@ -265,22 +287,6 @@ function PropertyDetailsPage() {
             </Link>
           </article>
         </div>
-        {videos.length > 0 && (
-          <section className="property-detail-videos">
-            <h2>Property videos</h2>
-            <div>
-              {videos.map((video, index) => (
-                <video
-                  key={`${video.file_path}-${index}`}
-                  src={video.public_url}
-                  controls
-                  preload="metadata"
-                  title={video.title || property.title}
-                />
-              ))}
-            </div>
-          </section>
-        )}
       </div>
     </main>
   );

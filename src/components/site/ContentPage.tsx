@@ -709,7 +709,7 @@ function LegacyContentPage({ page }: { page: PageKey }) {
         <>
           <section className="locations-detail section-wrap">
             {["Goregaon", "Malad"].map((area, i) => (
-              <article key={area} className="area-card">
+              <article key={area} id={area.toLowerCase()} className="area-card">
                 <ManagedMediaImage
                   page="locations"
                   section={i ? "malad" : "goregaon"}

@@ -16,6 +16,7 @@ import { Link } from "@tanstack/react-router";
 import { signedMediaUrl } from "@/lib/cms";
 import {
   BUILDING_AMENITIES,
+  COMMERCIAL_PROPERTY_CATEGORIES,
   FURNISHING_ITEMS,
   formatPropertyPrice,
   formatPropertyPriceInWords,
@@ -23,7 +24,31 @@ import {
   propertyConfiguration,
   serializePropertyAmenities,
   type FurnishingStatus,
+  type CommercialPropertyCategory,
+  type PropertyListingPurpose,
 } from "@/lib/property-format";
+
+const PROPERTY_LOCATIONS = [
+  "Goregaon (W)",
+  "Goregaon (E)",
+  "Malad (W)",
+  "Malad (E)",
+  "Jogeshwari (W)",
+  "Jogeshwari (E)",
+  "Kandivali (W)",
+  "Kandivali (E)",
+  "Andheri (W)",
+  "Andheri (E)",
+  "Borivali (W)",
+  "Borivali (E)",
+  "Mumbai",
+] as const;
+
+function inferListingPurpose(value: string): PropertyListingPurpose {
+  if (/\b(rent|rental|lease|leasing)\b/i.test(value)) return "rent";
+  if (/\b(sale|sell|selling)\b/i.test(value)) return "sale";
+  return "";
+}
 
 type PropertyImage = {
   id: string;
@@ -81,6 +106,9 @@ type PropertyForm = {
   amenities: string;
   furnishingStatus: FurnishingStatus;
   furnishingItems: string[];
+  commercialCategory: CommercialPropertyCategory;
+  listingPurpose: PropertyListingPurpose;
+  rentalDeposit: string;
   status: "draft" | "published";
   featured: boolean;
 };
@@ -103,6 +131,9 @@ const emptyForm: PropertyForm = {
   amenities: "",
   furnishingStatus: "",
   furnishingItems: [],
+  commercialCategory: "",
+  listingPurpose: "",
+  rentalDeposit: "",
   status: "draft",
   featured: false,
 };
@@ -237,6 +268,11 @@ export function PropertyManager() {
       amenities: features.amenities.join("\n"),
       furnishingStatus: features.furnishingStatus,
       furnishingItems: features.furnishingItems,
+      commercialCategory: features.commercialCategory,
+      listingPurpose:
+        features.listingPurpose || inferListingPurpose(`${item.title} ${item.slug}`),
+      rentalDeposit:
+        features.rentalDeposit === null ? "" : String(features.rentalDeposit),
       status: item.status,
       featured: item.featured,
     });
@@ -414,6 +450,11 @@ export function PropertyManager() {
         form.amenities.split("\n"),
         form.furnishingStatus,
         form.furnishingItems,
+        form.commercialCategory,
+        form.property_type === "residential"
+          ? form.listingPurpose || inferListingPurpose(`${form.title} ${form.slug}`)
+          : "",
+        form.rentalDeposit ? Number(form.rentalDeposit) : null,
       ),
       status: form.status,
       featured: form.featured,
@@ -711,10 +752,29 @@ export function PropertyManager() {
                 <option value="published">Published</option>
               </select>
             </label>
-            {input("Location *", "location", "text", true)}
+            <label className="property-admin-field">
+              Location *
+              <input
+                type="text"
+                list="property-location-suggestions"
+                required
+                value={form.location}
+                onChange={(event) => setField("location", event.target.value)}
+                placeholder="Choose or type a neighbourhood"
+              />
+              <datalist id="property-location-suggestions">
+                {PROPERTY_LOCATIONS.map((location) => (
+                  <option value={location} key={location} />
+                ))}
+              </datalist>
+            </label>
             {input("City", "city")}
             <label className="property-admin-field">
-              Price
+              {form.property_type === "residential" &&
+              (form.listingPurpose || inferListingPurpose(`${form.title} ${form.slug}`)) ===
+                "rent"
+                ? "Monthly rent"
+                : "Price"}
               <span className="property-admin-price-input">
                 <span>{form.currency.toUpperCase() === "INR" ? "₹" : form.currency}</span>
                 <input
@@ -733,6 +793,25 @@ export function PropertyManager() {
               )}
             </label>
             {input("Currency", "currency")}
+            {form.property_type === "commercial" && (
+              <label className="property-admin-field">
+                Type of commercial property
+                <select
+                  value={form.commercialCategory}
+                  required
+                  onChange={(event) =>
+                    setField("commercialCategory", event.target.value as CommercialPropertyCategory)
+                  }
+                >
+                  <option value="">Select commercial property type</option>
+                  {COMMERCIAL_PROPERTY_CATEGORIES.map((category) => (
+                    <option value={category} key={category}>
+                      {category}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
             {form.property_type === "residential" ? (
               <label className="property-admin-field">
                 Property configuration
@@ -753,13 +832,59 @@ export function PropertyManager() {
                   <option value="11">11+ BHK</option>
                 </select>
               </label>
-            ) : (
-              input("Rooms", "bedrooms", "number")
+            ) : null}
+            {form.property_type === "residential" && (
+              <label className="property-admin-field">
+                Listing purpose
+                <select
+                  value={
+                    form.listingPurpose || inferListingPurpose(`${form.title} ${form.slug}`)
+                  }
+                  onChange={(event) =>
+                    setField("listingPurpose", event.target.value as PropertyListingPurpose)
+                  }
+                >
+                  <option value="">Select rent or sale</option>
+                  <option value="rent">For rent</option>
+                  <option value="sale">For sale</option>
+                </select>
+              </label>
             )}
+            {form.property_type === "residential" &&
+              (form.listingPurpose || inferListingPurpose(`${form.title} ${form.slug}`)) ===
+                "rent" && (
+                  <label className="property-admin-field">
+                    Security deposit
+                    <span className="property-admin-price-input">
+                      <span>{form.currency.toUpperCase() === "INR" ? "₹" : form.currency}</span>
+                      <input
+                        type="number"
+                        min="0"
+                        step="any"
+                        value={form.rentalDeposit}
+                        onChange={(event) => setField("rentalDeposit", event.target.value)}
+                        placeholder="Enter deposit amount"
+                      />
+                    </span>
+                    {form.rentalDeposit && Number(form.rentalDeposit) > 0 && (
+                      <small className="property-admin-price-words">
+                        {formatPropertyPrice(Number(form.rentalDeposit), form.currency)} security deposit
+                      </small>
+                    )}
+                  </label>
+                )}
             {input("Bathrooms", "bathrooms", "number")}
             {input("Carpet area", "area_sqft", "number")}
             {input("Area unit (e.g. sq ft, sq m)", "area_unit")}
-            {input("Address", "address")}
+            <label className="property-admin-field property-admin-address">
+              Address
+              <textarea
+                rows={2}
+                value={form.address}
+                onChange={(event) => setField("address", event.target.value)}
+                placeholder="Building, street, landmark"
+              />
+            </label>
             <fieldset className="property-admin-option-group property-admin-description">
               <legend>Building amenities</legend>
               <p>Select all facilities available in the building.</p>
@@ -808,7 +933,7 @@ export function PropertyManager() {
               className="property-admin-option-group property-admin-description"
               disabled={!form.furnishingStatus || form.furnishingStatus === "Unfurnished"}
             >
-              <legend>Furnishing included</legend>
+              <legend>Furnishing included (optional)</legend>
               <p>Choose the furniture and appliances included with the property.</p>
               <div className="property-admin-option-grid">
                 {FURNISHING_ITEMS.map((item) => (
@@ -1004,11 +1129,24 @@ export function PropertyManager() {
           {properties.map((item) => {
             const cover = [...item.property_images].sort((a, b) => a.sort_order - b.sort_order)[0]
               ?.media_assets;
+            const videoPreview = [...item.property_videos]
+              .sort((a, b) => a.sort_order - b.sort_order)[0]?.media_assets;
+            const propertyFeatures = parsePropertyAmenities(item.amenities);
             return (
               <article className="property-admin-row" key={item.id}>
                 <div className="property-admin-row-image">
                   {cover?.public_url ? (
                     <img src={cover.public_url} alt={cover.alt_text || item.title} />
+                  ) : videoPreview?.public_url ? (
+                    <video
+                      src={videoPreview.public_url}
+                      muted
+                      autoPlay
+                      loop
+                      playsInline
+                      preload="metadata"
+                      aria-label={`${item.title} video preview`}
+                    />
                   ) : (
                     <ImagePlus />
                   )}
@@ -1019,11 +1157,14 @@ export function PropertyManager() {
                   <h3>{item.title}</h3>
                   <p>
                     {item.property_type}
-                    {item.bedrooms !== null &&
+                    {item.property_type === "residential" && item.bedrooms !== null &&
                       ` · ${propertyConfiguration(item.property_type, item.bedrooms)}`}
                     {` · ${item.location}, ${item.city}`}
                     {item.price !== null
                       ? ` · ${formatPropertyPrice(item.price, item.currency)}`
+                      : ""}
+                    {propertyFeatures.rentalDeposit !== null
+                      ? ` · Deposit ${formatPropertyPrice(propertyFeatures.rentalDeposit, item.currency)}`
                       : ""}
                   </p>
                   <small>

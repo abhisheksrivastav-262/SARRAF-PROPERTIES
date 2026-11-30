@@ -3,7 +3,11 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, BedDouble, Bath, MapPin, Ruler } from "lucide-react";
 import { getSupabase } from "@/lib/supabase";
 import { signedMediaUrl } from "@/lib/cms";
-import { formatPropertyPrice, propertyConfiguration } from "@/lib/property-format";
+import {
+  formatPropertyPrice,
+  parsePropertyAmenities,
+  propertyConfiguration,
+} from "@/lib/property-format";
 
 type PropertyCardData = {
   id: string;
@@ -19,11 +23,16 @@ type PropertyCardData = {
   bathrooms: number | null;
   area_sqft: number | null;
   area_unit: string;
+  amenities: string[];
   featured: boolean;
   sort_order: number;
   property_images: {
     sort_order: number;
     media_assets: { file_path: string; public_url: string; alt_text: string; title: string } | null;
+  }[];
+  property_videos: {
+    sort_order: number;
+    media_assets: { file_path: string; public_url: string; title: string } | null;
   }[];
 };
 
@@ -46,7 +55,7 @@ export function PropertyListings({
     let query = db
       .from("properties")
       .select(
-        "id,title,slug,property_type,description,location,city,price,currency,bedrooms,bathrooms,area_sqft,area_unit,featured,sort_order,property_images(sort_order,media_assets(file_path,public_url,alt_text,title))",
+        "id,title,slug,property_type,description,location,city,price,currency,bedrooms,bathrooms,area_sqft,area_unit,amenities,featured,sort_order,property_images(sort_order,media_assets(file_path,public_url,alt_text,title)),property_videos(sort_order,media_assets(file_path,public_url,title))",
       )
       .eq("status", "published")
       .order("featured", { ascending: false })
@@ -74,6 +83,21 @@ export function PropertyListings({
                         },
                       }
                     : image,
+                ),
+            ),
+            property_videos: await Promise.all(
+              [...(item.property_videos || [])]
+                .sort((a, b) => a.sort_order - b.sort_order)
+                .map(async (video) =>
+                  video.media_assets
+                    ? {
+                        ...video,
+                        media_assets: {
+                          ...video.media_assets,
+                          public_url: await signedMediaUrl(video.media_assets.file_path),
+                        },
+                      }
+                    : video,
                 ),
             ),
           })),
@@ -114,6 +138,8 @@ export function PropertyListings({
       <div className="property-listing-grid">
         {items.map((property) => {
           const cover = property.property_images[0]?.media_assets;
+          const video = property.property_videos[0]?.media_assets;
+          const features = parsePropertyAmenities(property.amenities);
           return (
             <article className="property-listing-card" key={property.id}>
               <Link
@@ -128,13 +154,28 @@ export function PropertyListings({
                     alt={cover.alt_text || property.title}
                     loading="lazy"
                   />
+                ) : video?.public_url ? (
+                  <video
+                    src={video.public_url}
+                    muted
+                    autoPlay
+                    loop
+                    playsInline
+                    preload="metadata"
+                    tabIndex={-1}
+                    aria-label={`${property.title} property video preview`}
+                  />
                 ) : (
                   <span className="property-image-placeholder">SARRAF PROPERTIES</span>
                 )}
                 {property.featured && <span className="property-featured-badge">Featured</span>}
               </Link>
               <div className="property-listing-copy">
-                <span className="property-type-label">{property.property_type} property</span>
+                <span className="property-type-label">
+                  {property.property_type === "commercial" && features.commercialCategory
+                    ? `${features.commercialCategory} · commercial property`
+                    : `${property.property_type} property`}
+                </span>
                 <h3>
                   <Link to="/property/$slug" params={{ slug: property.slug }}>
                     {property.title}
@@ -145,7 +186,7 @@ export function PropertyListings({
                   {property.location}, {property.city}
                 </p>
                 <div className="property-specs">
-                  {property.bedrooms !== null && (
+                  {property.property_type === "residential" && property.bedrooms !== null && (
                     <span>
                       <BedDouble size={14} />
                       {propertyConfiguration(property.property_type, property.bedrooms)}
@@ -166,9 +207,14 @@ export function PropertyListings({
                 </div>
                 <div className="property-listing-footer">
                   {property.price !== null && (
-                    <strong>
-                      {formatPropertyPrice(property.price, property.currency)}
-                    </strong>
+                    <div className="property-card-price">
+                      <strong>{formatPropertyPrice(property.price, property.currency)}</strong>
+                      {features.rentalDeposit !== null && (
+                        <small>
+                          Deposit {formatPropertyPrice(features.rentalDeposit, property.currency)}
+                        </small>
+                      )}
+                    </div>
                   )}
                   <Link
                     className="underlined-link"

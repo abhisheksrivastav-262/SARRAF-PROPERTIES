@@ -44,7 +44,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Find your next home or commercial space with Sarraf Properties, your trusted real estate partner in Goregaon and Malad, Mumbai.",
+          "Explore residential and commercial properties to rent, buy or sell in Goregaon and Malad, Mumbai with Sarraf Properties.",
       },
       { property: "og:title", content: "Sarraf Properties | Mumbai Real Estate" },
       {
@@ -171,6 +171,20 @@ function LegacyHomePage() {
       </section>
 
       <PropertyListings featuredOnly />
+
+      <section className="property-shortcuts section-wrap" aria-labelledby="property-shortcuts-title">
+        <div className="eyebrow dark-eyebrow"><span /> FIND YOUR NEXT PROPERTY
+        </div>
+        <h2 id="property-shortcuts-title">Explore properties by <em>what matters to you.</em></h2>
+        <p>Choose a property goal or neighbourhood to see the right information and speak with our local team.</p>
+        <div className="property-shortcut-grid">
+          <a href="/residential-properties"><strong>Rent Properties</strong><span>Explore residential options and discuss rental requirements.</span><ArrowRight /></a>
+          <a href="/buy-property"><strong>Buy Properties</strong><span>Get personal guidance for your property search.</span><ArrowRight /></a>
+          <a href="/sell-property"><strong>Sale Properties</strong><span>Talk with us about selling and coordinating enquiries.</span><ArrowRight /></a>
+          <a href="/locations#goregaon"><strong>Goregaon Properties</strong><span>Explore property possibilities in Goregaon.</span><ArrowRight /></a>
+          <a href="/locations#malad"><strong>Malad Properties</strong><span>Explore property possibilities in Malad.</span><ArrowRight /></a>
+        </div>
+      </section>
 
       <section className="services-section section-wrap" id="services">
         <div className="section-heading centered-heading">
