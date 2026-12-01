@@ -265,10 +265,10 @@ function CmsSectionView({
             <video
               src={mediaUrl}
               poster={section.thumbnail_path ? media[section.thumbnail_path] : undefined}
-              autoPlay
               muted
               loop
               playsInline
+              controls
             />
           ) : (
             image

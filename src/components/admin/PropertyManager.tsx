@@ -772,19 +772,20 @@ export function PropertyManager() {
             </label>
             <label className="property-admin-field">
               Location *
-              <input
-                type="text"
-                list="property-location-suggestions"
+              <select
                 required
                 value={form.location}
                 onChange={(event) => setField("location", event.target.value)}
-                placeholder="Choose or type a neighbourhood"
-              />
-              <datalist id="property-location-suggestions">
+              >
+                <option value="">Select a location</option>
+                {!PROPERTY_LOCATIONS.some((location) => location === form.location) &&
+                  form.location && <option value={form.location}>{form.location}</option>}
                 {PROPERTY_LOCATIONS.map((location) => (
-                  <option value={location} key={location} />
+                  <option value={location} key={location}>
+                    {location}
+                  </option>
                 ))}
-              </datalist>
+              </select>
             </label>
             {input("City", "city")}
             <label className="property-admin-field">
@@ -1158,7 +1159,6 @@ export function PropertyManager() {
                     <video
                       src={videoPreview.public_url}
                       muted
-                      autoPlay
                       loop
                       playsInline
                       preload="metadata"

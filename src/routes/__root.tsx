@@ -133,6 +133,18 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
 
+  useEffect(() => {
+    const pauseOtherVideos = (event: Event) => {
+      const selectedVideo = event.target;
+      if (!(selectedVideo instanceof HTMLVideoElement)) return;
+      document.querySelectorAll("video").forEach((video) => {
+        if (video !== selectedVideo && !video.paused) video.pause();
+      });
+    };
+    document.addEventListener("play", pauseOtherVideos, true);
+    return () => document.removeEventListener("play", pauseOtherVideos, true);
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}

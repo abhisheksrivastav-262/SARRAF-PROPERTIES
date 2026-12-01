@@ -19,7 +19,7 @@ export function ManagedMediaImage({ page, section, fallback, ...props }: ImgHTML
     return () => { alive = false; };
   }, [page, section, fallback]);
   if (!media.url) return null;
-  if (media.type === "video") return <video className={props.className} src={media.url} autoPlay muted loop playsInline controls={!props.className?.includes("managed-hero-media")} aria-label={typeof props.alt === "string" ? props.alt : undefined} />;
+  if (media.type === "video") return <video className={props.className} src={media.url} muted loop playsInline controls aria-label={typeof props.alt === "string" ? props.alt : undefined} />;
   return <img {...props} src={media.url} />;
 }
 

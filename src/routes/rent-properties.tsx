@@ -4,11 +4,11 @@ import { PropertyListings } from "@/components/site/PropertyListings";
 export const Route = createFileRoute("/rent-properties")({
   head: () => ({
     meta: [
-      { title: "Rent Properties | Sarraf Properties" },
+      { title: "Flats for Rent in Goregaon & Malad | Sarraf Properties" },
       {
         name: "description",
         content:
-          "Explore residential flats for rent in Goregaon, Malad and Mumbai's western suburbs.",
+          "Find 1 BHK and 2 BHK flats for rent in Goregaon West and Malad West. Explore residential rentals and contact Sarraf Properties for local guidance.",
       },
     ],
   }),

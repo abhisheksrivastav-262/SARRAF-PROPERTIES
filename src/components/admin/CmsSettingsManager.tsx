@@ -23,9 +23,9 @@ type Settings = {
 };
 const defaults: Settings = {
   site_name: "SARRAF PROPERTIES",
-  default_seo_title: "Sarraf Properties | Real Estate in Goregaon & Malad, Mumbai",
+  default_seo_title: "Real Estate Agent in Goregaon & Malad | Sarraf Properties",
   default_seo_description:
-    "Trusted residential and commercial property guidance across Goregaon and Malad, Mumbai.",
+    "Buy, sell or rent residential and commercial property in Goregaon and Malad, Mumbai with local guidance from Sarraf Properties.",
   global_cta_title: "Your next move starts with a conversation.",
   global_cta_description: "Tell us what you’re looking for or contact Rajan Sarraf directly.",
   global_cta_label: "Make an enquiry",

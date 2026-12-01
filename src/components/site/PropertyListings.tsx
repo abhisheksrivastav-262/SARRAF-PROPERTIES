@@ -179,10 +179,13 @@ export function PropertyListings({
                   <video
                     src={video.public_url}
                     muted
-                    autoPlay
                     loop
                     playsInline
                     preload="metadata"
+                    onMouseEnter={(event) => {
+                      void event.currentTarget.play().catch(() => undefined);
+                    }}
+                    onMouseLeave={(event) => event.currentTarget.pause()}
                     tabIndex={-1}
                     aria-label={`${property.title} property video preview`}
                   />

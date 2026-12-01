@@ -40,16 +40,16 @@ import { isValidPhoneNumber } from "@/lib/contact";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Sarraf Properties | Real Estate in Goregaon & Malad, Mumbai" },
+      { title: "Real Estate Agent in Goregaon & Malad | Sarraf Properties" },
       {
         name: "description",
         content:
-          "Explore residential and commercial properties to rent, buy or sell in Goregaon and Malad, Mumbai with Sarraf Properties.",
+          "Looking to buy, sell or rent residential and commercial property in Goregaon or Malad? Contact Sarraf Properties for local real estate guidance and property deals.",
       },
       { property: "og:title", content: "Sarraf Properties | Mumbai Real Estate" },
       {
         property: "og:description",
-        content: "Trusted property guidance across Goregaon and Malad, Mumbai.",
+        content: "Local real estate agent and property dealer serving Goregaon and Malad, Mumbai.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -81,7 +81,38 @@ const gallery = [
 ];
 
 function HomePage() {
-  return <CmsPageView slug="home" fallback={<LegacyHomePage/>}/>;
+  const businessSchema = {
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    name: "Sarraf Properties",
+    url: "https://www.sarrafproperties.in/",
+    telephone: "+91-8652869869",
+    email: "Sarrafproperties2011@gmail.com",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Shop No. 4, Patidar Society, Opp. Ezone Mall, Malad West",
+      addressLocality: "Mumbai",
+      addressRegion: "Maharashtra",
+      postalCode: "400064",
+      addressCountry: "IN",
+    },
+    areaServed: ["Goregaon, Mumbai", "Malad, Mumbai", "Mumbai Western Suburbs"],
+    knowsAbout: [
+      "Residential property sales and rentals",
+      "Commercial property in Goregaon and Malad",
+      "Real estate consulting",
+      "Property brokerage",
+    ],
+  };
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema) }}
+      />
+      <CmsPageView slug="home" fallback={<LegacyHomePage />} />
+    </>
+  );
 }
 
 function LegacyHomePage() {
@@ -114,8 +145,8 @@ function LegacyHomePage() {
         <div className="hero-shade" />
         <div className="hero-content">
           <div className="eyebrow"><span /> REAL ESTATE, THOUGHTFULLY GUIDED</div>
-          <h1>Find your dream<br />property <em>in Mumbai.</em></h1>
-          <p>Your trusted real estate partner in Goregaon &amp; Malad.</p>
+          <h1>Local real estate guidance<br />in <em>Goregaon &amp; Malad.</em></h1>
+          <p>Your trusted property dealer for residential and commercial property in western Mumbai.</p>
           <div className="hero-actions">
             <Button asChild className="button-gold"><a href="#properties">Explore properties <ArrowRight /></a></Button>
             <a href="#contact" className="text-link">Speak with our team <ArrowDown /></a>

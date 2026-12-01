@@ -721,10 +721,9 @@ function LegacyContentPage({ page }: { page: PageKey }) {
                   <span className="area-index">0{i + 1} / MUMBAI</span>
                   <h2>{area}</h2>
                   <p>
-                    {area} brings together residential communities, everyday amenities and business
-                    destinations across Mumbai’s western suburbs. Share your preferred neighbourhood
-                    and we’ll help you explore residential or commercial property possibilities
-                    nearby.
+                    {area === "Goregaon"
+                      ? "Explore homes and commercial property around MG Road, Jawahar Nagar, Bangur Nagar, Siddharth Nagar, Motilal Nagar, Aarey Road and Goregaon station. Ask us about flats for sale or rent and local property options."
+                      : "Explore homes and commercial property around Link Road, Sunder Nagar, Orlem, Chincholi Bunder, Marve Road, Dindoshi and Malad station. Ask us about flats for sale or rent and local property options."}
                   </p>
                   <div className="area-tags">
                     <span>Residential opportunities</span>
