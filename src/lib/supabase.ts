@@ -28,7 +28,6 @@ export const MEDIA_PAGES = [
   { slug: "sell-property", name: "Sell Property", sections: ["hero", "intro", "gallery-1", "gallery-2", "gallery-3"] },
   { slug: "services", name: "Services", sections: ["hero", "service-1", "service-2", "service-3", "service-4", "service-5", "service-6"] },
   { slug: "locations", name: "Locations", sections: ["hero", "goregaon", "malad", "gallery-1", "gallery-2", "gallery-3"] },
-  { slug: "gallery", name: "Gallery", sections: ["hero", "gallery-1", "gallery-2", "gallery-3", "gallery-4"] },
   { slug: "contact", name: "Contact Us", sections: ["hero", "intro"] },
 ] as const;
 

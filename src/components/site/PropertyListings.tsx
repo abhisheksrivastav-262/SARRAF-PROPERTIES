@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, BedDouble, Bath, MapPin, Ruler } from "lucide-react";
 import { getSupabase } from "@/lib/supabase";
 import { signedMediaUrl } from "@/lib/cms";
+import { LiningText } from "@/components/site/LiningText";
 import {
   formatPropertyPrice,
   parsePropertyAmenities,
@@ -202,7 +203,7 @@ export function PropertyListings({
                 </span>
                 <h3>
                   <Link to="/property/$slug" params={{ slug: property.slug }}>
-                    {property.title}
+                    <LiningText text={property.title} />
                   </Link>
                 </h3>
                 <p className="property-location">
@@ -232,10 +233,15 @@ export function PropertyListings({
                 <div className="property-listing-footer">
                   {property.price !== null && (
                     <div className="property-card-price">
-                      <strong>{formatPropertyPrice(property.price, property.currency)}</strong>
+                      <strong>
+                        <LiningText text={formatPropertyPrice(property.price, property.currency)} />
+                      </strong>
                       {features.rentalDeposit !== null && (
                         <small>
-                          Deposit {formatPropertyPrice(features.rentalDeposit, property.currency)}
+                          Deposit{" "}
+                          <LiningText
+                            text={formatPropertyPrice(features.rentalDeposit, property.currency)}
+                          />
                         </small>
                       )}
                     </div>

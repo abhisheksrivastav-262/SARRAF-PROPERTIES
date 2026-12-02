@@ -531,13 +531,11 @@ function AdminDashboard() {
                 ? Home
                 : slug === "locations"
                   ? MapPin
-                  : slug === "gallery"
-                    ? Images
-                    : slug === "services"
-                      ? Building2
-                      : slug === "contact"
-                        ? Phone
-                        : FileText;
+                  : slug === "services"
+                    ? Building2
+                    : slug === "contact"
+                      ? Phone
+                      : FileText;
             const destination: AdminDestination = `page:${slug}`;
             return (
               <button

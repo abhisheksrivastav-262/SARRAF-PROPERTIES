@@ -1,11 +1,9 @@
 import { useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
-  ArrowDown,
   ArrowRight,
   Building2,
   Check,
-  ChevronDown,
   Compass,
   Handshake,
   Home,
@@ -21,10 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { enquiryServices, openEnquiryForm, whatsappUrl } from "@/components/site/SiteLayout";
-import heroImage from "@/assets/mumbai-residences-hero.jpg";
 import towerImage from "@/assets/residential-tower.jpg";
-import apartmentImage from "@/assets/premium-apartment.jpg";
-import commercialImage from "@/assets/commercial-space.jpg";
 import serviceResidentialImage from "@/assets/service-residential.webp";
 import serviceCommercialImage from "@/assets/service-commercial.webp";
 import serviceBuyingImage from "@/assets/service-buying.webp";
@@ -34,6 +29,7 @@ import serviceConsultationImage from "@/assets/service-consultation.webp";
 import { ManagedMediaImage } from "@/components/site/ManagedMedia";
 import { PropertyListings } from "@/components/site/PropertyListings";
 import { CmsPageView } from "@/components/site/CmsPageView";
+import { HomeBrandHero } from "@/components/site/HomeBrandHero";
 import { usePublishedSiteSettings } from "@/lib/cms";
 import { isValidPhoneNumber } from "@/lib/contact";
 
@@ -72,12 +68,6 @@ const featuredServices = [
   { icon: Building2, image: serviceCommercialImage, title: "Commercial", href: "/commercial-properties", summary: "Find out about office, retail and business spaces across Mumbai’s western suburbs.", benefits: ["Start with your intended business use", "Discuss location and space requirements", "Explore relevant commercial property options"] },
   { icon: Handshake, image: serviceBuyingImage, title: "Buy Property", href: "/buy-property", summary: "Get assistance as you define your search, explore options and consider your next move.", benefits: ["Clarify your requirements and preferred areas", "Get support coordinating property conversations", "Move through the search with a clear next step"] },
   { icon: Sparkles, image: serviceSellingImage, title: "Sell Property", href: "/sell-property", summary: "Talk through your property and goals with a local real estate partner.", benefits: ["Discuss your property and preferred timing", "Understand the steps involved in your sale", "Get support coordinating prospective enquiries"] },
-];
-
-const gallery = [
-  { image: towerImage, title: "Contemporary residences", type: "Residential living", className: "gallery-large" },
-  { image: apartmentImage, title: "Thoughtful interiors", type: "Premium homes", className: "" },
-  { image: commercialImage, title: "Modern workspaces", type: "Commercial spaces", className: "" },
 ];
 
 function HomePage() {
@@ -140,21 +130,7 @@ function LegacyHomePage() {
 
   return (
     <main>
-      <section className="hero" id="home">
-        <ManagedMediaImage page="home" section="hero" fallback={heroImage} alt="" aria-hidden="true" className="managed-hero-media" />
-        <div className="hero-shade" />
-        <div className="hero-content">
-          <div className="eyebrow"><span /> REAL ESTATE, THOUGHTFULLY GUIDED</div>
-          <h1>Local real estate guidance<br />in <em>Goregaon &amp; Malad.</em></h1>
-          <p>Your trusted property dealer for residential and commercial property in western Mumbai.</p>
-          <div className="hero-actions">
-            <Button asChild className="button-gold"><a href="#properties">Explore properties <ArrowRight /></a></Button>
-            <a href="#contact" className="text-link">Speak with our team <ArrowDown /></a>
-          </div>
-        </div>
-        <div className="hero-caption"><span>01</span><i /> GOREGAON · MALAD · MUMBAI</div>
-        <a className="scroll-cue" href="#about" aria-label="Scroll to about Sarraf Properties"><ChevronDown /></a>
-      </section>
+      <HomeBrandHero />
 
       <div className="trust-strip">
         <span>LOCAL KNOWLEDGE</span><i />
@@ -185,23 +161,9 @@ function LegacyHomePage() {
         </div>
       </section>
 
-      <section className="showcase-section" id="properties">
-        <div className="section-wrap">
-          <div className="section-heading heading-row">
-            <div><div className="eyebrow"><span /> SPACES WITH POTENTIAL</div><h2>A glimpse of <em>what’s possible.</em></h2></div>
-            <p>Explore the kinds of homes and spaces we help our clients discover across Mumbai’s western suburbs.</p>
-          </div>
-          <div className="gallery-grid">
-            {gallery.map((item, index) => <article className={`gallery-item ${item.className}`} key={item.title}>
-              <ManagedMediaImage page="home" section={`gallery-${index + 1}`} fallback={item.image} alt={item.title} width={1200} height={912} loading="lazy" />
-              <div className="gallery-overlay"><span>0{index + 1} / {item.type}</span><h3>{item.title}</h3></div>
-            </article>)}
-          </div>
-          <p className="gallery-note">A visual showcase of property styles. Details on individual properties are available on enquiry.</p>
-        </div>
-      </section>
-
-      <PropertyListings featuredOnly />
+      <div id="properties">
+        <PropertyListings featuredOnly />
+      </div>
 
       <section className="property-shortcuts section-wrap" aria-labelledby="property-shortcuts-title">
         <div className="eyebrow dark-eyebrow"><span /> FIND YOUR NEXT PROPERTY

@@ -40,7 +40,6 @@ export const bundledSiteMedia = [
 
 const bundledMediaByPage: Record<string, Record<string, string>> = {
   home: {
-    hero: "static:mumbai-residences-hero",
     about: "static:residential-tower",
   },
   about: { hero: "static:mumbai-residences-hero", intro: "static:residential-tower" },
@@ -75,7 +74,6 @@ const serviceMedia = [
 
 export function hydrateBundledPageMedia(slug: string, content: CmsDocument): CmsDocument {
   const sectionMedia = bundledMediaByPage[slug] || {};
-  const hasGallery = content.sections.some((section) => section.id === "gallery");
   const sections = content.sections.map((section) => {
     const media_path = section.media_path || sectionMedia[section.id] || "";
     const items = section.items?.map((item, index) => ({
@@ -88,17 +86,6 @@ export function hydrateBundledPageMedia(slug: string, content: CmsDocument): Cms
     }));
     return { ...section, media_path, ...(items ? { items } : {}) };
   });
-  if (slug === "home" && !hasGallery) {
-    sections.splice(3, 0, {
-      id: "gallery",
-      type: "gallery",
-      eyebrow: "A VISUAL PROPERTY JOURNEY",
-      title: "A glimpse of what’s possible.",
-      body: "A visual showcase of property styles. Details on individual properties are available on enquiry.",
-      media_path: "static:residential-tower\nstatic:premium-apartment\nstatic:commercial-space",
-      active: true,
-    });
-  }
   return {
     ...content,
     sections,
@@ -166,7 +153,6 @@ export const CMS_PAGES = [
   ["sell-property", "Sell Property"],
   ["services", "Services"],
   ["locations", "Locations"],
-  ["gallery", "Gallery"],
   ["contact", "Contact Us"],
 ] as const;
 
@@ -268,13 +254,13 @@ export function legacyWebsitePageContent(slug: string): CmsDocument | null {
       {
         id: "hero",
         type: "hero",
-        eyebrow: "REAL ESTATE, THOUGHTFULLY GUIDED",
-        title: "Find your dream property",
-        accent: "in Mumbai.",
+        eyebrow: "GOREGAON · MALAD · MUMBAI",
+        title: "Sarraf Properties",
+        accent: "",
         body: "Your trusted real estate partner in Goregaon & Malad.",
         button_label: "Explore properties",
         button_url: "#properties",
-        media_path: "static:mumbai-residences-hero",
+        media_path: "",
         active: true,
       },
       {
@@ -286,15 +272,6 @@ export function legacyWebsitePageContent(slug: string): CmsDocument | null {
         media_path: "static:residential-tower",
         button_label: "Get to know us",
         button_url: "/about",
-        active: true,
-      },
-      {
-        id: "gallery",
-        type: "gallery",
-        eyebrow: "SPACES WITH POTENTIAL",
-        title: "A glimpse of what’s possible.",
-        body: "Local knowledge · Personal service · Trusted guidance · Western Mumbai. A visual showcase of property styles. Details on individual properties are available on enquiry.",
-        items: galleryItems.slice(0, 3),
         active: true,
       },
       {

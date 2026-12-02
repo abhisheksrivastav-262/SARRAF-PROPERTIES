@@ -19,6 +19,8 @@ import {
 } from "@/lib/cms";
 import { openEnquiryForm } from "@/components/site/SiteLayout";
 import { PropertyListings } from "@/components/site/PropertyListings";
+import { HomeBrandHero } from "@/components/site/HomeBrandHero";
+import { LiningText } from "@/components/site/LiningText";
 
 const serviceNames = [
   "Residential Property Consultation",
@@ -115,7 +117,11 @@ export function CmsPageView({ slug, fallback }: { slug: string; fallback: ReactN
   return (
     <main className={`cms-page cms-page-${slug}`}>
       {page.content.sections
-        .filter((section) => section.active !== false)
+        .filter(
+          (section) =>
+            section.active !== false &&
+            !(slug === "home" && (section.type === "gallery" || section.id === "gallery")),
+        )
         .map((section) => (
           <CmsSectionView
             key={section.id}
@@ -177,7 +183,11 @@ export function CmsDocumentPreview({
   return (
     <main className={`cms-page cms-page-${slug} cms-preview-page`}>
       {content.sections
-        .filter((section) => section.active !== false)
+        .filter(
+          (section) =>
+            section.active !== false &&
+            !(slug === "home" && (section.type === "gallery" || section.id === "gallery")),
+        )
         .map((section) => (
           <CmsSectionView
             key={section.id}
@@ -257,7 +267,18 @@ function CmsSectionView({
       />
     </picture>
   );
-  if (section.type === "hero")
+  if (section.type === "hero") {
+    if (slug === "home") {
+      return (
+        <HomeBrandHero
+          eyebrow={section.eyebrow}
+          subtitle={body.join(" ")}
+          buttonLabel={section.button_label}
+          buttonUrl={section.button_url}
+          showScrollCue={false}
+        />
+      );
+    }
     return (
       <section className="cms-hero">
         <div className="cms-hero-media">
@@ -281,7 +302,12 @@ function CmsSectionView({
             {section.eyebrow}
           </div>
           <h1>
-            {section.title} {section.accent && <em>{section.accent}</em>}
+            <LiningText text={section.title || ""} />{" "}
+            {section.accent && (
+              <em>
+                <LiningText text={section.accent} />
+              </em>
+            )}
           </h1>
           {body.map((paragraph, i) => (
             <p key={i}>{paragraph}</p>
@@ -290,6 +316,7 @@ function CmsSectionView({
         </div>
       </section>
     );
+  }
   if (section.type === "property-list") {
     const propertyType =
       slug === "residential-properties"
@@ -567,7 +594,12 @@ function ContentHeading({ section }: { section: CmsSection }) {
       )}
       {section.title && (
         <h2>
-          {section.title} {section.accent && <em>{section.accent}</em>}
+          <LiningText text={section.title} />{" "}
+          {section.accent && (
+            <em>
+              <LiningText text={section.accent} />
+            </em>
+          )}
         </h2>
       )}
     </header>

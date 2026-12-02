@@ -16,7 +16,6 @@ export const siteNavigation = [
   ["Rent Property", "/rent-properties"],
   ["Services", "/services"],
   ["Locations", "/locations"],
-  ["Gallery", "/gallery"],
   ["Contact", "/contact"],
 ] as const;
 

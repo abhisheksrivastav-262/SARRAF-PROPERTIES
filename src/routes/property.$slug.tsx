@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Bath, BedDouble, MapPin, MessageCircle, Ruler } from "lucide-react";
 import { getSupabase } from "@/lib/supabase";
 import { openEnquiryForm } from "@/components/site/SiteLayout";
+import { LiningText } from "@/components/site/LiningText";
 import { signedMediaUrl } from "@/lib/cms";
 import {
   formatPropertyPrice,
@@ -191,20 +192,25 @@ function PropertyDetailsPage() {
                 ? `${features.commercialCategory} · commercial property`
                 : `${property.property_type} property`}
             </span>
-            <h1>{property.title}</h1>
+            <h1>
+              <LiningText text={property.title} />
+            </h1>
             <p className="property-location">
               <MapPin size={16} />
               {property.location}, {property.city}
             </p>
             {property.address && <p>{property.address}</p>}
             <div className="property-detail-price">
-              {property.price !== null
-                ? formatPropertyPrice(property.price, property.currency)
-                : "Price on enquiry"}
+              {property.price !== null ? (
+                <LiningText text={formatPropertyPrice(property.price, property.currency)} />
+              ) : (
+                "Price on enquiry"
+              )}
             </div>
             {features.rentalDeposit !== null && (
               <p className="property-rental-deposit">
-                Security deposit · {formatPropertyPrice(features.rentalDeposit, property.currency)}
+                Security deposit ·{" "}
+                <LiningText text={formatPropertyPrice(features.rentalDeposit, property.currency)} />
               </p>
             )}
             {property.price !== null && (
